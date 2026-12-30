@@ -37,6 +37,15 @@ body{margin:0;background:var(--bg);color:#fff;
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1120px;margin:auto;padding:0 20px}
 section{padding:48px 0}
+/* 每個 section 唔同底色 + 線條分隔（改色改呢度） */
+main>section{padding:44px 28px;margin:26px 0;border-radius:28px;
+  border:1px solid var(--line)}
+main>section:nth-of-type(odd){background:#101010}
+main>section:nth-of-type(even){background:#161310}
+main>section{position:relative}
+main>section:before{content:"";position:absolute;top:-14px;left:28px;right:28px;
+  border-top:2px dashed #3a3a3a}
+main>section:first-of-type:before{display:none}
 h2{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:0 0 10px}
 h2 span{color:var(--o)}
 .muted{color:var(--m)}
@@ -54,6 +63,9 @@ h2 span{color:var(--o)}
 .picked{position:absolute;right:16px;top:18px;background:var(--o);color:#111;
   border-radius:999px;padding:3px 12px;font-weight:900;font-size:13px;display:none}
 .card.sel .picked{display:block}
+.card:has(.tier-badge).sel .picked{right:118px}
+.tier-badge{position:absolute;right:16px;top:18px;border:2px solid var(--o);color:var(--o);
+  border-radius:999px;padding:3px 14px;font-weight:900;font-size:13px}
 
 /* ===== Comment 1：頂部 Menu ===== */
 header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.94);
@@ -64,7 +76,12 @@ nav{display:flex;justify-content:space-between;align-items:center;gap:16px;paddi
 .sub{color:var(--m);letter-spacing:.22em;font-size:11px}
 .menu{display:flex;gap:22px;font-weight:700;font-size:14px}
 .menu a:hover{color:var(--o)}
-@media(max-width:900px){.menu{display:none}}
+@media(max-width:900px){.menu{display:none}.menu.open{display:flex;position:absolute;top:100%;left:0;right:0;
+  background:#0d0d0d;flex-direction:column;padding:14px 20px;border-bottom:1px solid var(--line)}
+  nav .btn{display:none}h1 span{display:block}.hero .in{padding-top:70px}}
+.burger{display:none;width:46px;height:46px;border:1px solid #555;border-radius:50%;
+  background:none;color:#fff;font-size:19px;cursor:pointer}
+@media(max-width:900px){.burger{display:block}}
 
 /* ===== Comment 2：Hero ===== */
 .hero{min-height:88vh;display:flex;align-items:flex-end;
@@ -211,17 +228,18 @@ footer{border-top:1px solid var(--line);padding:32px 0;text-align:center;color:v
     <a href="#patreon">Patreon tiers</a><a href="#faq">常見問題</a>
   </div>
   <a class="btn" href="https://ig.me/m/kalikbball">DM 報名</a>
+  <button class="burger" aria-label="Menu" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button>
 </nav></div></header>
 
 <!-- ===== Comment 2：Hero（大圖用 hero.webp） ===== -->
 <div class="hero"><div class="wrap" style="width:100%"><div class="in">
   <p class="kicker">香港 · 執靚自己射波</p>
   <h1>KALIK<span>BALL</span></h1>
-  <p><strong>射得順啲、遠啲、輕鬆啲。</strong></p>
-  <p class="muted">唔係練射多啲，係先射啱啲。逐個動作拆開嚟睇，先知問題喺邊。</p>
+  <p style="font-size:19px"><strong>唔係齋射多啲，係先射啱。</strong></p>
+  <p class="muted" style="font-size:17px">一對一、網上執射波，定係加入 Patreon 線上跟住學——揀啱你嗰種。</p>
   <p><a class="btn" href="#follow">睇點跟佢學 ↓</a>
      <a class="btn line" href="#reels">先睇 Before / After</a></p>
-  <p><a href="#patreon" style="color:var(--o);font-weight:800">Patreon 線上跟住學 →</a></p>
+  <p><a href="#patreon" style="color:var(--o);font-weight:800">嘉力 Patreon | Membership | Patreon ↗</a></p>
 </div>
 <div class="strip"><span>教練親自教</span><span>單堂 / 5 / 10 堂套票</span><span>IG @kalikbball</span></div>
 </div></div>
@@ -455,8 +473,8 @@ var tiers = [
   {name:"教學片", price:"HK$180", points:["每月一條射波教學片","當月精選練習，按你嘅能力同進度定制","射得順，唔使儲力／卡機","射得準，命中率逐步提升"]},
   {name:"教學片+身體片", price:"HK$280", points:["每月一條射波教學片 + 一條射波身體片","身體片係居家健身訓練","針對射波需要嘅核心、平衡同爆發力作出改善"]},
   {name:"教學片+Online指導", price:"HK$380", points:["每月一條射波教學片","加 Online 1對1 指導，交片俾教練睇","指出你自己動作問題喺邊"]},
-  {name:"教學片+身體片+Online指導", price:"HK$480", points:["教學片 + 身體片 + Online指導齊晒","動作同身體一齊改","想跟得最貼，揀呢個"]},
-  {name:"私嘉顧問", price:"HK$2,280", points:["限量，額滿就停","最貼身跟進，針對你一個人","DM 問咗先"]}
+  {name:"教學片+身體片+Online指導", price:"HK$480", badge:"創作者推薦", points:["每月一條射波教學片 + 射波身體片 + Online 1對1 指導","WhatsApp 直接指導","影片分析、動作拆解"]},
+  {name:"私嘉顧問", price:"HK$2,280", badge:"限量", points:["包晒以上所有 tier 內容 + 1對1 對話","每月兩次電話或視像通話","進一步了解、分享、交流心得","名額有限，以 Patreon 頁面為準"]}
 ];
 var tierSel = 4; /* 預設揀第幾個 tier（由 0 數起，4 = HK$480） */
 
@@ -464,7 +482,7 @@ function renderTiers(){
   var g = document.getElementById('tierGrid');
   g.innerHTML = tiers.map(function(t,i){
     return '<article class="card'+(i===tierSel?' sel':'')+'" data-i="'+i+'">'
-      + '<span class="picked">已揀</span><h3>'+t.name+'</h3>'
+      + '<span class="picked">已揀</span>'+(t.badge?'<span class="tier-badge">'+t.badge+'</span>':'')+'<h3>'+t.name+'</h3>'
       + '<div class="num">'+t.price+'<small>/月</small></div>'
       + '<ul class="tick">'+t.points.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul></article>';
   }).join('');

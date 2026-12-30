@@ -19,90 +19,143 @@
 :where(code, pre, kbd, samp) {
   font-family: "Optimistic Mono", ui-monospace, monospace;
 }
-</style>
-<meta charset="UTF-8">
+</style><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KALIKBALL｜執靚自己射波</title>
-<meta name="description" content="嘉力一對一執射波、網上執射波、Patreon會員線上指導。射得順啲、遠啲、輕鬆啲。">
+<meta name="description" content="嘉力一對一執射波、網上執射波、Patreon會員線上指導。">
 <style>
-/* ===== 改顏色喺呢度 ===== */
-:root{--bg:#0a0a0a;--card:#161616;--orange:#ff6a00;--text:#fff;--muted:#aaa;--line:#2a2a2a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;line-height:1.6}
+:root{--bg:#0a0a0a;--card:#161616;--orange:#ff6a00;--muted:#aaa;--line:#2a2a2a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;line-height:1.65}
 a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 20px}
-header{position:sticky;top:0;background:rgba(10,10,10,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.logo{font-weight:900;font-size:22px}.logo span{color:var(--orange)}
-nav .links{display:flex;gap:22px;color:var(--muted)}@media(max-width:700px){nav .links{display:none}}
+header{position:fixed;inset:0 0 auto;background:linear-gradient(rgba(0,0,0,.75),transparent);z-index:20}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0}.logo{font-weight:900;font-size:22px}.logo span{color:var(--orange)}
+.links{display:flex;gap:22px}@media(max-width:700px){.links{display:none}}
 .btn{display:inline-block;background:var(--orange);color:#111;font-weight:800;padding:13px 24px;border-radius:999px}
-.btn.ghost{background:transparent;color:#fff;border:1px solid #444}
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:56px 0}
-.hero img{width:100%;border-radius:20px;aspect-ratio:4/3;object-fit:cover}
-h1{font-size:clamp(38px,6vw,68px);line-height:1.08;margin:10px 0}h1 span{color:var(--orange)}
-h2{font-size:clamp(28px,4vw,44px);line-height:1.15}section{padding:52px 0}.muted{color:var(--muted)}
-@media(max-width:800px){.hero{grid-template-columns:1fr}}
-.methods{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}@media(max-width:800px){.methods{grid-template-columns:1fr}}
-.big{background:var(--orange);color:#141414;border-radius:22px;padding:30px;transform:rotate(-.6deg)}
-.big h3{font-size:34px;margin:6px 0}.online{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
-.ticket{grid-column:1/-1;background:#fff;color:#111;border-radius:18px;padding:24px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:800px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}.price{font-size:30px;font-weight:900;color:var(--orange)}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}@media(max-width:800px){.split{grid-template-columns:1fr}}
-.split img{width:100%;border-radius:20px;aspect-ratio:4/3;object-fit:cover}
-.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:800px){.reels{grid-template-columns:1fr 1fr}}
-.reel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-height:150px}
+.btn.ghost{background:rgba(0,0,0,.35);color:#fff;border:1px solid #888}
+/* ===== 大圖橫跨成版，字印喺圖上面：改圖換 hero.webp ===== */
+.hero{min-height:92vh;display:flex;align-items:center;background:linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.55) 45%,rgba(0,0,0,.05) 75%),url("hero.webp") center/cover no-repeat}
+.hero .inner{max-width:640px;padding:120px 0 80px}
+h1{font-size:clamp(44px,7vw,76px);line-height:1.05;margin:12px 0}h1 span{color:var(--orange)}
+h2{font-size:clamp(28px,4vw,44px);line-height:1.15}section{padding:56px 0}.muted{color:var(--muted)}
+/* ===== 三格平均，但三種樣：01橙 02黑框 03白飛 ===== */
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+@media(max-width:850px){.methods{grid-template-columns:1fr}}
+.method{border-radius:22px;padding:30px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.method .no{font-size:64px;font-weight:900;line-height:1;opacity:.22}
+.method h3{font-size:30px;margin:10px 0}.method p{flex:1}.method ul{padding-left:18px}
+.m1{background:var(--orange);color:#141414;transform:rotate(-.7deg)}
+.m2{background:var(--card);border:2px solid var(--orange)}
+.m3{background:#fff;color:#111;background-image:radial-gradient(circle at 0 50%,transparent 14px,#fff 15px)}
+.m3 .btn{align-self:flex-start}
+/* ===== 手臂圖三個點 ===== */
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}@media(max-width:850px){.split{grid-template-columns:1fr}}
+.arm{position:relative}.arm img{width:100%;border-radius:20px;aspect-ratio:4/3;object-fit:cover;display:block}
+.dot{position:absolute;width:34px;height:34px;border-radius:50%;background:var(--orange);color:#111;font-weight:900;display:grid;place-items:center;border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,106,0,.35)}
+.d1{top:16%;left:52%}.d2{top:56%;left:30%}.d3{bottom:10%;left:14%}
+.point{display:flex;gap:14px;margin:18px 0}.point b.n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--orange);color:#111;display:grid;place-items:center}
+.reels,.yt{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:850px){.reels,.yt{grid-template-columns:1fr 1fr}}
+.reel,.ytcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-height:160px}
+.yt{grid-template-columns:repeat(3,1fr)}@media(max-width:850px){.yt{grid-template-columns:1fr}}
+.play{width:54px;height:54px;border-radius:50%;background:#f00;display:grid;place-items:center;font-size:22px;margin-bottom:14px}
+/* ===== Patreon ===== */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:850px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.card.hot{border:2px solid var(--orange)}.card ul{padding-left:18px;color:#ccc;flex:1}
+.price{font-size:30px;font-weight:900;color:var(--orange);margin:6px 0}
 details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:800;cursor:pointer}
 footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--muted)}
 .icons{display:flex;justify-content:center;gap:14px;margin:16px}.icons a{width:48px;height:48px;border:1px solid #444;border-radius:50%;display:grid;place-items:center;font-weight:900}
-</style>
-</head>
-<body>
-<header><div class="wrap"><nav>
-<a class="logo" href="#">KALIK<span>BALL</span></a>
-<div class="links"><a href="#training">一對一</a><a href="#how">佢點教</a><a href="#patreon">Patreon</a><a href="#faq">FAQ</a></div>
-<a class="btn" href="https://ig.me/m/kalikbball">DM 報名</a>
-</nav></div></header>
-<main class="wrap">
-<!-- ===== 大圖區：改字喺呢度，改圖換 hero.webp ===== -->
-<section class="hero"><div>
-<p class="muted">執靚自己射波 · HK · @kalikbball</p>
+
+/* 之後加返嘅 design */
+.ticker{background:var(--orange);color:#111;font-weight:900;overflow:hidden;white-space:nowrap;padding:10px 0;transform:rotate(-1deg) scale(1.02)}
+.ticker div{display:inline-block;animation:tick 22s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+.eyebrow{color:var(--orange);font-weight:900;letter-spacing:.18em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}@media(max-width:850px){.stats{grid-template-columns:1fr}}
+.stat{border:1px solid var(--line);border-radius:16px;padding:20px}.stat b{font-size:30px;color:var(--orange);display:block}
+.method,.card,.reel,.ytcard{transition:transform .25s}.method:hover,.card:hover,.reel:hover,.ytcard:hover{transform:translateY(-6px)}
+.m1:hover{transform:rotate(-.7deg) translateY(-6px)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:850px){.steps{grid-template-columns:1fr}}
+.step{border-top:3px solid var(--orange);padding:18px 4px}.step b{font-size:40px;color:var(--orange)}
+.check{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:850px){.check{grid-template-columns:1fr}}
+.check div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.bigfoot{font-size:clamp(52px,11vw,130px);font-weight:900;line-height:1;color:#1c1c1c}
+.stickybar{display:none}@media(max-width:700px){.stickybar{display:block;position:fixed;left:14px;right:14px;bottom:14px;z-index:30;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}body{padding-bottom:76px}}
+</style></head><body>
+<header><div class="wrap"><nav><a class="logo" href="#">KALIK<span>BALL</span></a>
+<div class="links"><a href="#training">一對一</a><a href="#how">佢點教</a><a href="#youtube">YouTube</a><a href="#patreon">Patreon</a><a href="#faq">FAQ</a></div>
+<a class="btn" href="https://ig.me/m/kalikbball">DM 報名</a></nav></div></header>
+
+<!-- 大圖區：改字喺呢度 -->
+<div class="hero"><div class="wrap" style="width:100%"><div class="inner">
+<p>執靚自己射波 · HK · @kalikbball</p>
 <h1>射得順啲、<br><span>遠啲、輕鬆啲</span></h1>
-<p class="muted">唔係練射多啲，係先射啱啲。逐個動作拆開嚟睇，先知問題喺邊。</p>
+<p>唔係練射多啲，係先射啱啲。逐個動作拆開嚟睇，先知問題喺邊。</p>
 <p><a class="btn" href="https://ig.me/m/kalikbball">DM @kalikbball 報名</a> <a class="btn ghost" href="#how">睇佢點教</a></p>
-</div><img src="hero.webp" alt="教練指導射波"></section>
+</div></div></div>
 
-<!-- ===== 三種方法 ===== -->
-<section id="training"><h2>三種方法，揀啱你嗰種</h2><div class="methods">
-<article class="big"><small>面對面 · 1-ON-1</small><h3>一對一執射波</h3><p>成堂只跟你一個人。先睇你而家點射，再逐樣拆：企姿、舉球、出手、跟隨。</p><p><strong>普通單堂 / 5堂套票 / 10堂套票</strong></p><a class="btn ghost" href="https://ig.me/m/kalikbball">DM 查詢</a></article>
-<article class="online"><small>ONLINE</small><h3>網上執射波</h3><p>交片 → 拆動作 → 返去練。唔使約場，send片嚟就睇到邊度卡住。</p><a class="btn" href="https://ig.me/m/kalikbball">DM 交片</a></article>
-<article class="ticket"><div><h3>Patreon 會員線上指導</h3><p>教學片、身體片、Online指導，跟住練。</p></div><div><strong>HK$50起/月</strong><br><a href="#patreon">睇晒6個 tier ↓</a></div></article>
-</div></section>
+<div class="ticker"><div>執靚自己射波 ✦ 一對一 ✦ 網上交片 ✦ PATREON ✦ 射得順啲 ✦ 遠啲 ✦ 輕鬆啲 ✦ 執靚自己射波 ✦ 一對一 ✦ 網上交片 ✦ PATREON ✦ 射得順啲 ✦ 遠啲 ✦ 輕鬆啲 ✦&nbsp;</div></div>
+<main class="wrap">
+<section id="training"><p class="eyebrow">TRAINING</p><h2>三種方法，揀啱你嗰種</h2><div class="methods">
+<article class="method m1"><div class="no">01</div><small>面對面 · 1-ON-1</small><h3>一對一執射波</h3>
+<p>成堂只跟你一個人。先睇你而家點射，再逐樣拆：企姿、舉球、出手、跟隨，邊度卡住就執邊度。</p>
+<ul><li>普通單堂</li><li>5堂套票</li><li>10堂套票</li></ul>
+<a class="btn ghost" href="https://ig.me/m/kalikbball">DM 查詢</a></article>
+<article class="method m2"><div class="no">02</div><small>ONLINE · 交片</small><h3>網上執射波</h3>
+<p>交片 → 拆動作 → 返去練。唔使約場、唔使就時間，send片嚟就睇到邊度卡住，跟住俾練習你自己改。</p>
+<ul><li>逐格拆你嘅出手</li><li>指出最影響命中嗰一點</li><li>俾返針對性練習</li></ul>
+<a class="btn" href="https://ig.me/m/kalikbball">DM 交片</a></article>
+<article class="method m3"><div class="no">03</div><small>PATREON · 會員</small><h3>會員線上指導</h3>
+<p>教學片、身體片、Online指導，自己跟住進度練。想平平地開始、又想有人跟住你改，揀呢個。</p>
+<ul><li>HK$50起/月</li><li>6個 tier 揀啱先 join</li><li>隨時取消</li></ul>
+<a class="btn" href="#patreon">睇晒6個 tier ↓</a></article>
+</div>
+<div class="stats"><div class="stat"><b>1-on-1</b>成堂只跟你一個人</div><div class="stat"><b>交片就得</b>網上唔使約場就時間</div><div class="stat"><b>HK$50起</b>Patreon 平平地開始</div></div></section>
 
-<!-- ===== 佢點教：改圖換 shooting-arm.webp ===== -->
 <section id="how"><div class="split">
-<img src="shooting-arm.webp" alt="射波出手特寫">
-<div><p style="color:var(--orange);font-weight:900">佢點教</p><h2>一球波，拆開嚟睇先知問題喺邊</h2>
-<p><strong>1. 手腕跟隨</strong>：波離手之後，手腕自然向下壓。</p>
-<p><strong>2. 手肘對準</strong>：唔好俾手肘走位，條線先直。</p>
-<p><strong>3. 身體平衡</strong>：下身俾力，唔好淨係用手推。</p></div></div>
+<div class="arm"><img src="https://1517713998102718.a.metaaiusercontent.com/shooting-arm.webp" alt="射波出手特寫">
+<span class="dot d1">1</span><span class="dot d2">2</span><span class="dot d3">3</span></div>
+<div><p class="eyebrow">佢點教 · HOW HE COACHES</p>
+<h2>一球波，拆開嚟睇先知問題喺邊</h2>
+<div class="point"><b class="n">1</b><div><strong>手腕跟隨</strong><br><span class="muted">波離手之後，手腕自然向下壓，手指指向籃框，唔好一出手就收手。</span></div></div>
+<div class="point"><b class="n">2</b><div><strong>手肘對準</strong><br><span class="muted">手肘唔好向外走位，對準籃框條線先直，波先唔會左飛右飛。</span></div></div>
+<div class="point"><b class="n">3</b><div><strong>身體平衡</strong><br><span class="muted">下身俾力，身體企穩，唔好淨係用手推，射遠啲都唔使死力。</span></div></div>
+</div></div>
 <h3>最新 Before / After</h3><div class="reels">
-<!-- 改片：將 href 換做嗰條 IG reel 條 link -->
+<!-- 改片：href 換做嗰條 IG reel link -->
 <a class="reel" href="https://www.instagram.com/kalikbball/"><small>2026-12-19</small><h4>Before / After 對比</h4><p class="muted">托住個波出手</p></a>
 <a class="reel" href="https://www.instagram.com/kalikbball/"><small>2026-12-08</small><h4>修正出手動作</h4><p class="muted">出手乾淨啲</p></a>
 <a class="reel" href="https://www.instagram.com/kalikbball/"><small>2026-11-19</small><h4>停頓 → 連貫</h4><p class="muted">射波節奏</p></a>
 <a class="reel" href="https://www.instagram.com/kalikbball/"><small>2026-11-15</small><h4>減少停頓</h4><p class="muted">射得順啲</p></a>
 </div></section>
 
-<!-- ===== Patreon tier：改價錢/名喺呢度 ===== -->
-<section id="patreon"><h2>Patreon tier</h2><p class="muted">iOS用戶記得用網頁版訂閱，避開Apple稅。年付平10%。</p><div class="grid">
-<article class="card"><h3>為我嘉油</h3><p class="price">HK$50<small>/月</small></p><p>純支持</p></article>
-<article class="card"><h3>教學片</h3><p class="price">HK$180<small>/月</small></p><p>每月射波教學片</p></article>
-<article class="card"><h3>教學片+身體片</h3><p class="price">HK$280<small>/月</small></p><p>教學片 + 身體片</p></article>
-<article class="card"><h3>教學片+Online指導</h3><p class="price">HK$380<small>/月</small></p><p>教學片 + Online指導</p></article>
-<article class="card"><h3>教學片+身體片+Online指導</h3><p class="price">HK$480<small>/月</small></p><p>推薦</p></article>
-<article class="card"><h3>私嘉顧問</h3><p class="price">HK$2,280<small>/月</small></p><p>限量</p></article>
+<section><p class="eyebrow">FOR WHO</p><h2>邊啲人啱嚟執？</h2><div class="check">
+<div>✓ 練咗好耐，命中率都係上唔到</div><div>✓ 一射遠啲就冇力、走晒樣</div>
+<div>✓ 波成日左飛右飛，唔知邊度出事</div><div>✓ 出手有停頓，射得唔順</div>
+<div>✓ 冇基礎，想一開始就學啱動作</div><div>✓ 冇時間約場，想交片俾人睇</div></div></section>
+<section><p class="eyebrow">ONLINE</p><h2>網上交片，係咁運作</h2><div class="steps">
+<div class="step"><b>1</b><h3>拍片交片</h3><p class="muted">正面、側面各拍幾球，DM send 過嚟。</p></div>
+<div class="step"><b>2</b><h3>拆動作</h3><p class="muted">逐格睇，話你知最影響命中嗰一點喺邊。</p></div>
+<div class="step"><b>3</b><h3>返去練</h3><p class="muted">跟住俾你嘅練習改，改完再交片對比。</p></div></div></section>
+<!-- YouTube：改片將 href 換做嗰條 YouTube link，標題改返片名 -->
+<section id="youtube"><p class="eyebrow">YOUTUBE</p><h2>YouTube 教學片</h2>
+<p class="muted">長片慢慢拆，免費睇。睇完想有人睇埋你自己動作，先再 DM。</p><div class="yt">
+<a class="ytcard" href="https://youtube.com/@kalikbball"><div class="play">▶</div><h4>最新教學片</h4><p class="muted">去 YouTube 睇最新一條</p></a>
+<a class="ytcard" href="https://youtube.com/@kalikbball"><div class="play">▶</div><h4>射波動作拆解</h4><p class="muted">逐個動作慢慢講</p></a>
+<a class="ytcard" href="https://youtube.com/@kalikbball"><div class="play">▶</div><h4>身體訓練</h4><p class="muted">射得遠啲嘅身體基礎</p></a>
+</div><p><a class="btn" href="https://youtube.com/@kalikbball">去 YouTube 頻道</a></p></section>
+
+<!-- Patreon tier：改價錢/介紹喺呢度 -->
+<section id="patreon"><p class="eyebrow">PATREON</p><h2>Patreon tier</h2>
+<p class="muted">iOS用戶記得用網頁版訂閱，避開Apple稅。年付平10%。唔知揀邊個，DM講低你想改乜先。</p><div class="grid">
+<article class="card"><h3>為我嘉油</h3><p class="price">HK$50<small>/月</small></p><ul><li>純支持，俾嘉力繼續拍片教波</li><li>唔包教學片同指導</li><li>想撐佢又未打算跟住練，揀呢個</li></ul></article>
+<article class="card"><h3>教學片</h3><p class="price">HK$180<small>/月</small></p><ul><li>每月射波教學片</li><li>逐個動作拆解，點解咁做、點練</li><li>適合自己跟住練、唔使人睇片嘅你</li></ul></article>
+<article class="card"><h3>教學片+身體片</h3><p class="price">HK$280<small>/月</small></p><ul><li>教學片全部內容</li><li>加埋身體片：力量、平衡、發力</li><li>射唔遠、射到攰，多數係身體嗰邊出事</li></ul></article>
+<article class="card"><h3>教學片+Online指導</h3><p class="price">HK$380<small>/月</small></p><ul><li>教學片全部內容</li><li>加 Online指導，交自己片俾佢睇</li><li>知自己問題喺邊，唔使估估下練</li></ul></article>
+<article class="card hot"><h3>教學片+身體片+Online指導</h3><p class="price">HK$480<small>/月</small></p><ul><li>推薦：三樣齊晒</li><li>教學片 + 身體片 + Online指導</li><li>動作同身體一齊改，先改得徹底</li></ul></article>
+<article class="card"><h3>私嘉顧問</h3><p class="price">HK$2,280<small>/月</small></p><ul><li>限量，額滿就停</li><li>最貼身嘅跟進，針對你一個人</li><li>想認真改、唔想兜圈，DM問咗先</li></ul></article>
 </div><p><a class="btn" href="https://www.patreon.com/cw/kalikbball/membership">去 Patreon Join</a></p></section>
 
-<!-- ===== FAQ ===== -->
-<section id="faq"><h2>FAQ</h2>
+<section id="faq"><p class="eyebrow">FAQ</p><h2>FAQ</h2>
 <details><summary>網上執射波係點運作？</summary><p class="muted">DM交片，教練拆解動作，再俾練習你跟住改。</p></details>
 <details><summary>Patreon會員同網上執射波有咩分別？</summary><p class="muted">Patreon係跟住教學片同身體片練；Online指導係針對你自己動作。</p></details>
 <details><summary>完全冇基礎，可唔可以嚟？</summary><p class="muted">可以，DM講低你而家程度先。</p></details>
@@ -112,10 +165,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:v
 <section style="text-align:center"><h2>READY TO WORK?</h2><a class="btn" href="https://ig.me/m/kalikbball">DM @kalikbball 報名</a></section>
 </main>
 <footer><div class="icons">
-<a href="https://www.instagram.com/kalikbball/" aria-label="Instagram">IG</a>
-<a href="https://youtube.com/@kalikbball" aria-label="YouTube">▶</a>
-<a href="https://www.patreon.com/cw/kalikbball/membership" aria-label="Patreon">♥</a>
-<a href="https://ig.me/m/kalikbball" aria-label="DM">✉</a>
-</div>KALIKBALL · 執靚自己射波 · @kalikbball</footer>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+<a href="https://www.instagram.com/kalikbball/">IG</a><a href="https://youtube.com/@kalikbball">▶</a>
+<a href="https://www.patreon.com/cw/kalikbball/membership">♥</a><a href="https://ig.me/m/kalikbball">✉</a>
+</div><div class="bigfoot">KALIKBALL</div>KALIKBALL · 執靚自己射波 · @kalikbball</footer>
+<a class="btn stickybar" href="https://ig.me/m/kalikbball">DM @kalikbball 報名</a><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
 </body></html>

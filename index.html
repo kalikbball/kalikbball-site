@@ -1,1 +1,183 @@
-<html><head><style>* { -webkit-text-size-adjust: 86.33333333333333% !important; }</style></head><body></body></html>
+<html lang="zh-Hant"><head><style>* { -webkit-text-size-adjust: 86.33333333333333% !important; }</style><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KALIKBALL｜執靚自己射波</title><style>
+:root{--bg:#0a0a0a;--card:#151515;--o:#ff6a00;--m:#aaa;--line:#2b2b2b;--cream:#f4efe6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;line-height:1.65}
+a{color:inherit;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:0 20px}section{padding:54px 0}
+header{position:sticky;top:0;z-index:20;background:rgba(10,10,10,.94);border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 0}.logo{font-weight:900;font-size:24px}.logo span{color:var(--o)}
+.sub{color:var(--m);letter-spacing:.25em;font-size:13px}.burger{width:48px;height:48px;border:1px solid #444;border-radius:50%;background:none;color:#fff;font-size:20px}
+.menu{display:none;padding:0 0 18px}.menu a{display:block;padding:10px 0;border-top:1px solid var(--line);font-weight:800}.menu.open{display:block}
+.btn{display:inline-block;background:var(--o);color:#111;font-weight:900;padding:15px 28px;border-radius:999px;border:0;cursor:pointer;font-size:17px}
+.btn.white{background:#fff}.btn.line{background:transparent;color:#fff;border:2px solid #fff}
+.hero{min-height:92vh;display:flex;align-items:flex-end;background:linear-gradient(90deg,rgba(0,0,0,.88),rgba(0,0,0,.45) 55%,rgba(0,0,0,.05)),url("hero.webp") center/cover}
+.hero .in{padding:130px 0 0;max-width:680px}h1{font-size:clamp(46px,7vw,78px);line-height:1.05;margin:12px 0}h1 span,h2 span{color:var(--o)}
+h2{font-size:clamp(32px,5vw,52px);line-height:1.15}.muted{color:var(--m)}
+.strip{display:flex;gap:34px;flex-wrap:wrap;border-top:1px solid #555;padding:18px 0;margin-top:44px;font-weight:800}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}@media(max-width:900px){.methods{grid-template-columns:1fr}}
+.method{border-radius:30px;padding:30px;position:relative;overflow:hidden;display:flex;flex-direction:column}.method p{flex:1}
+.m1{background:var(--o);color:#111;border:3px solid #fff;box-shadow:0 0 0 3px #111}
+.m1:before{content:"1V1";position:absolute;right:-8px;top:34px;font-size:110px;font-weight:900;color:transparent;-webkit-text-stroke:2px rgba(0,0,0,.35)}
+.tag{display:inline-block;border:2px solid currentColor;padding:4px 12px;font-weight:900;transform:rotate(-2deg)}
+.m1 h3{font-size:52px;line-height:1.05;margin:26px 0 14px;position:relative}.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.chip{background:#111;color:#fff;border-radius:999px;padding:8px 16px;font-weight:800;border:1px solid #555;cursor:pointer}
+.m2{background:#111;border:2px dashed #666}.rec{display:flex;justify-content:space-between;color:#999;letter-spacing:.2em;border-bottom:1px solid var(--line);padding-bottom:14px}
+.rec b{color:var(--o)}.m2 h3,.m3 h3{font-size:40px;line-height:1.15;margin:22px 0 10px}
+.step{display:flex;gap:16px;border-top:1px solid var(--line);padding:16px 0}.step i{flex:0 0 46px;height:46px;border:2px solid var(--o);color:var(--o);border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900}
+.m3{background:var(--cream);color:#111}.m3 .tag{color:#c75000;border:0;padding:0}.pricechips{display:flex;gap:8px;flex-wrap:wrap}
+.pricechips span{border:1px solid #bbb;border-radius:8px;padding:5px 12px;font-weight:800}.dash{border-top:2px dashed #bbb;margin:24px -30px;padding:20px 30px 0}
+.bigprice{font-size:52px;font-weight:900}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid #333;border-radius:26px;padding:28px;position:relative}.card.hot{border:2px solid var(--o)}
+.num{font-size:46px;font-weight:900}.gold{color:#e8a33d;font-weight:800}ul.tick{list-style:none;padding:0;color:#ccc}
+ul.tick li{margin:10px 0}ul.tick li:before{content:"✓ ";color:var(--o);font-weight:900}
+.picked{position:absolute;right:20px;top:24px;background:var(--o);color:#111;border-radius:999px;padding:4px 14px;font-weight:900}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:32px;align-items:center}@media(max-width:900px){.split{grid-template-columns:1fr}}
+.arm{position:relative}.arm img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:24px;display:block}
+.dot{position:absolute;width:36px;height:36px;border-radius:50%;background:var(--o);color:#111;font-weight:900;display:grid;place-items:center;border:3px solid #fff}
+.d1{top:15%;left:52%}.d2{top:55%;left:30%}.d3{bottom:10%;left:14%}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media(max-width:900px){.reels{grid-template-columns:1fr 1fr}}
+.reel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}.reel small{color:var(--o);font-weight:900;letter-spacing:.12em}
+.ytcard{background:var(--card);border-radius:26px;padding:30px}.ytcard h3{font-size:32px;margin:0 0 6px}
+.start div{border-top:3px solid var(--o);padding:22px 0}.start b{color:var(--o);font-size:22px}.start h3{font-size:32px;margin:6px 0}
+.dm{background:#181818;border-radius:26px;padding:30px}.dm h3{font-size:30px;margin-top:0}.dm .chip{background:transparent}
+.dm .chip.on{background:var(--o);color:#111;border-color:var(--o)}.dm .chip.on2{background:#f4efe6;color:#111}
+.msg{background:#0d0d0d;border-radius:18px;padding:24px;font-size:20px;font-weight:700;margin:22px 0}
+details{border-bottom:1px solid var(--line);padding:20px 0}summary{font-weight:900;font-size:21px;cursor:pointer;list-style:none}
+summary:after{content:"⌄";float:right}.ready{text-align:center}.ready h2{font-size:clamp(44px,7vw,72px)}
+footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--m)}
+.icons{display:flex;justify-content:center;gap:14px}.icons a{width:62px;height:62px;border:1px solid #444;border-radius:50%;display:grid;place-items:center;font-size:24px}
+.icons a:last-child{background:var(--o);color:#111;border-color:var(--o)}
+</style></head><body>
+<header><div class="wrap"><nav><div><div class="logo">KALIK<span>BALL</span></div><div class="sub">執靚自己射波 · HK</div></div>
+<button class="burger" onclick="document.querySelector('.menu').classList.toggle('open')">☰</button></nav>
+<div class="menu"><a href="#follow">你想點跟</a><a href="#packages">單堂 / 套票</a><a href="#how">佢點教</a><a href="#youtube">YouTube</a><a href="#patreon">Patreon</a><a href="#faq">常見問題</a></div></div></header>
+
+<div class="hero"><div class="wrap" style="width:100%"><div class="in">
+<p>執靚自己射波 · HK · @kalikbball</p><h1>射得順啲、<br><span>遠啲、輕鬆啲</span></h1>
+<p>唔係練射多啲，係先射啱啲。逐個動作拆開嚟睇，先知問題喺邊。</p>
+<p><a class="btn" href="https://ig.me/m/kalikbball">DM @kalikbball 報名</a></p></div>
+<div class="strip"><span>教練親自教</span><span>單堂 / 5 / 10 堂套票</span><span>IG @kalikbball</span></div></div></div>
+
+<main class="wrap">
+<section id="follow"><h2>你想<span>點跟</span>？</h2>
+<p class="muted">三種都係執靚自己射波，差在你想教練企喺你隔籬、睇你啲片，定係一路喺線上跟住你練。</p>
+<div class="methods">
+<article class="method m1"><span class="tag">◎ 球場見</span><h3>一對一<br>執射波</h3>
+<p>成堂只跟你一個人。先睇你而家點射，再逐樣拆：企姿、舉球、出手、跟隨，邊樣最阻住你，就先改邊樣。</p>
+<div class="chips"><span class="chip">普通單堂</span><span class="chip">5 堂套票</span><span class="chip">10 堂套票</span></div>
+<a class="btn white" href="#packages">睇單堂 / 套票 →</a><p><strong>時間地點 DM 再約 · 價錢 DM 查詢</strong></p></article>
+
+<article class="method m2"><div class="rec"><span>● ○ ○&nbsp; YOUR_SHOT.MP4</span><b>● REC</b></div>
+<h3>網上執射波</h3><p class="muted">唔就腳嚟上堂都學到。外地、夾唔到時間，就用片。</p>
+<div class="step"><i>1</i><div><strong>交片</strong><br><span class="muted">影低你射波嘅片，俾教練睇</span></div></div>
+<div class="step"><i>2</i><div><strong>拆動作</strong><br><span class="muted">指出問題喺邊、點解會咁</span></div></div>
+<div class="step"><i>3</i><div><strong>返去練</strong><br><span class="muted">俾返練習方向你，自己練都知練乜</span></div></div>
+<p><a class="btn line" href="https://ig.me/m/kalikbball">DM 問點交片 ↗</a>　<span class="muted">價錢 DM 查詢</span></p></article>
+
+<article class="method m3"><span class="tag">🎟 PATREON 會員</span><h3>線上跟住學，唔係買完一堂就完</h3>
+<p>教你射得順啲、遠啲、輕鬆啲。每月有教學片，想再跟得貼啲，仲有身體片同 Online 1對1 指導揀。</p>
+<div class="pricechips"><span>HK$50</span><span>HK$180</span><span>HK$280</span><span>HK$380</span><span>HK$480</span><span>HK$2,280</span></div>
+<div class="dash"><div class="bigprice">HK$50<small style="font-size:20px">起/月</small></div>
+<p><strong>6 個 tier · 由「為我嘉油」到「私嘉顧問」</strong></p>
+<a class="btn" style="background:#111;color:#fff" href="#patreon">睇 6 個 tier →</a></div></article>
+</div></section>
+
+<section id="packages"><h2>一對一：單堂又得，<span>套票又得</span></h2>
+<p class="muted">普通一對一可以逐堂約；想跟耐啲就買 5 堂或者 10 堂套票。想知幾多錢，撳去 IG DM 問。</p><div class="grid">
+<article class="card"><div class="num">1 堂</div><h3>單堂一對一</h3><p class="gold">普通 1 對 1 / 逐堂約</p>
+<ul class="tick"><li>唔使買套票，上一堂先</li><li>適合想試下、或者臨比賽前執一執</li><li>唔使綁約</li></ul><hr><strong>DM 查詢</strong></article>
+<article class="card"><div class="num">5 堂</div><h3>5 堂套票</h3><p class="gold">試下先 / 集中改一個問題</p>
+<ul class="tick"><li>唔使綁約</li><li>適合想先試下教練教法嘅人</li><li>集中處理一個最明顯嘅問題</li></ul><hr><strong>DM 查詢</strong></article>
+<article class="card hot"><span class="picked">已揀</span><div class="num">10 堂</div><h3>10 堂套票</h3><p class="gold">跟耐啲 / 逐樣改晒</p>
+<ul class="tick"><li>唔使綁約</li><li>企姿、舉球、出手、跟隨逐樣執</li><li>適合想認真改晒成個射波動作</li></ul><hr><strong>DM 查詢</strong></article>
+</div></section>
+
+<section id="how"><div class="split"><div class="arm"><img src="https://1517725798101538.a.metaaiusercontent.com/shooting-arm.webp" alt="射波出手特寫">
+<span class="dot d1">1</span><span class="dot d2">2</span><span class="dot d3">3</span></div>
+<div><p style="color:var(--o);font-weight:900">佢點教</p><h2>一球波，拆開嚟睇先知問題喺邊</h2>
+<p><strong>1 手腕跟隨</strong>　<span class="muted">波離手之後手腕自然向下壓，唔好一出手就收手。</span></p>
+<p><strong>2 手肘對準</strong>　<span class="muted">手肘唔好向外走位，條線直，波先唔會左飛右飛。</span></p>
+<p><strong>3 身體平衡</strong>　<span class="muted">下身俾力企穩，唔好淨係用手推。</span></p></div></div>
+<h3>最新 Before / After</h3><div class="reels">
+<a class="reel" href="https://www.instagram.com/kalikbball/"><small>2026-12-19</small><h4>Before / After 對比，托住個波出手</h4><p class="muted">@kalikbball · Instagram</p></a>
+<a class="reel" href="https://www.instagram.com/kalikbball/"><small>2026-12-08</small><h4>修正出手動作，出手乾淨啲</h4><p class="muted">@kalikbball · Instagram</p></a>
+<a class="reel" href="https://www.instagram.com/kalikbball/"><small>2026-11-19</small><h4>停頓變連貫，射波節奏</h4><p class="muted">@kalikbball · Instagram</p></a>
+<a class="reel" href="https://www.instagram.com/kalikbball/"><small>2026-11-15</small><h4>減少停頓，射波順啲</h4><p class="muted">@kalikbball · Instagram</p></a></div></section>
+
+<section id="youtube"><div class="ytcard"><h3>▶ YouTube 仲有長啲嘅教學</h3>
+<p class="muted">@kalikbball · 鍾意射波，分享過程</p><ul class="tick">
+<li>射波隨筆由近到遠（多人睇，過萬 views）</li><li>落街射波由近到遠，練埋速度（多人睇）</li>
+<li>三分想射遠啲：三個動態練習加快速舉球訓練</li><li>射三分好吃力：用下身力量同高速出手嘅五個練習</li>
+<li>七個唔可以忽視嘅射波基本功，建立完整出手</li><li>出手冇旋轉、唔夠直：三個步驟修正手法</li></ul>
+<a class="btn" href="https://youtube.com/@kalikbball">▶ 去 YouTube @kalikbball 睇晒 ↗</a></div></section>
+
+<section id="patreon"><h2>唔就腳上堂？<br>Patreon <span>線上跟住學</span></h2>
+<p class="muted">教你射得順啲、遠啲、輕鬆啲。6 個 tier，價錢每月計。iOS 用網頁版訂閱避開 Apple 稅，年付平10%。</p><div class="grid">
+<article class="card"><h3>為我嘉油</h3><div class="num">HK$50<small>/月</small></div><ul class="tick"><li>無時間睇片，純支持</li><li>唔包教學片內容</li></ul></article>
+<article class="card"><h3>教學片</h3><div class="num">HK$180<small>/月</small></div><ul class="tick"><li>每月一條射波教學片</li><li>當月精選練習，按你嘅能力同進度定制</li><li>射得順，唔使儲力／卡機</li><li>射得準，命中率逐步提升</li></ul></article>
+<article class="card"><h3>教學片+身體片</h3><div class="num">HK$280<small>/月</small></div><ul class="tick"><li>每月一條射波教學片 + 一條射波身體片</li><li>身體片係居家健身訓練</li><li>針對射波需要嘅核心、平衡同爆發力作出改善</li></ul></article>
+<article class="card"><h3>教學片+Online指導</h3><div class="num">HK$380<small>/月</small></div><ul class="tick"><li>每月一條射波教學片</li><li>加 Online 1對1 指導，交片俾教練睇</li><li>指出你自己動作問題喺邊</li></ul></article>
+<article class="card hot"><h3>教學片+身體片+Online指導</h3><div class="num">HK$480<small>/月</small></div><ul class="tick"><li>教學片 + 身體片 + Online指導齊晒</li><li>動作同身體一齊改</li><li>想跟得最貼，揀呢個</li></ul></article>
+<article class="card"><h3>私嘉顧問</h3><div class="num">HK$2,280<small>/月</small></div><ul class="tick"><li>限量，額滿就停</li><li>最貼身跟進，針對你一個人</li><li>DM 問咗先</li></ul></article>
+</div><p><a class="btn" href="https://www.patreon.com/cw/kalikbball/membership">去 Patreon Join</a></p></section>
+
+<section><h2>點樣開始？</h2><div class="start">
+<div><b>01</b><h3>DM 講低你嘅情況</h3><p class="muted">想一對一、網上定 Patreon，打咗幾耐波，講晒就得，唔使寫到好正式。</p></div>
+<div><b>02</b><h3>確認價錢同安排</h3><p class="muted">覆返你單堂／套票價錢，一對一就夾時間地點，網上就講明點交片。Patreon 就自己揀 tier 直接加入。</p></div>
+<div><b>03</b><h3>開始練</h3><p class="muted">一對一著波鞋帶水就得；第一堂會先睇你點射，再定之後點練。</p></div></div></section>
+
+<section><div class="dm"><h3>📖 唔知 DM 講乜？揀完照住打就得</h3>
+<p class="muted">想用邊種方法學？</p><div class="chips" data-g="method">
+<button class="chip on">一對一執射波</button><button class="chip">網上執射波</button><button class="chip">Patreon 會員線上指導</button></div>
+<p class="muted">單堂定套票？</p><div class="chips" data-g="pack">
+<button class="chip">單堂一對一</button><button class="chip">5 堂套票</button><button class="chip on2">10 堂套票</button></div>
+<p class="muted">最想改善乜？</p><div class="chips" data-g="goal">
+<button class="chip on2">想改善投射穩定性</button><button class="chip">想射三分射得遠啲</button>
+<button class="chip">想喺比賽入面用得返出嚟</button><button class="chip">啱啱開始學打波</button></div>
+<div class="msg" id="msg">你好，我想問一對一執射波嘅10 堂套票，想改善投射穩定性。請問價錢、時間同地點係點？</div>
+<a class="btn" href="https://ig.me/m/kalikbball">◎ 去 IG @kalikbball DM</a></div></section>
+
+<section id="faq"><h2>常見問題</h2>
+<details><summary>網上執射波係點運作？</summary><p class="muted">影低你射波嘅片 DM 交俾教練，佢拆動作指出問題，再俾練習方向你返去練。</p></details>
+<details><summary>Patreon 會員同網上執射波有咩分別？</summary><p class="muted">Patreon 係每月教學片跟住學，部分 tier 包身體片同 Online 指導；網上執射波係針對你交嚟嗰條片逐樣拆。</p></details>
+<details><summary>完全冇基礎，可唔可以嚟？</summary><p class="muted">可以，DM 講低你而家程度，第一堂會先睇你點射再定點練。</p></details>
+<details><summary>上堂喺邊度？幾時上？點報名？</summary><p class="muted">DM @kalikbball 查詢，夾時間地點同確認價錢。</p></details>
+<details><summary>要帶啲乜？</summary><p class="muted">著波鞋、帶水就得。</p></details></section>
+
+<section class="ready"><h2>READY TO<br><span>WORK?</span></h2>
+<a class="btn" href="https://ig.me/m/kalikbball">◎ DM @kalikbball 報名</a></section>
+</main>
+<footer><div class="icons"><a href="https://www.instagram.com/kalikbball/">◎</a>
+<a href="https://youtube.com/@kalikbball">▶</a><a href="https://www.patreon.com/cw/kalikbball/membership">♡</a>
+<a href="https://ig.me/m/kalikbball">💬</a></div>
+<p>KALIKBALL · 執靚自己射波 · @kalikbball</p></footer>
+<script>
+function upd(){var m=document.querySelector('[data-g=method] .on').textContent;
+var p=document.querySelector('[data-g=pack] .on2').textContent;
+var g=document.querySelector('[data-g=goal] .on2').textContent;
+document.getElementById('msg').textContent='你好，我想問'+m+'嘅'+p+'，'+g+'。請問價錢、時間同地點係點？';}
+document.querySelectorAll('.dm .chips').forEach(function(box){box.addEventListener('click',function(e){
+if(e.target.tagName!=='BUTTON')return;var cls=box.dataset.g==='method'?'on':'on2';
+box.querySelectorAll('.chip').forEach(function(c){c.classList.remove(cls)});e.target.classList.add(cls);upd();});});
+upd();
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
